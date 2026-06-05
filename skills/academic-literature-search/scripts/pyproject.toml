@@ -1,0 +1,28 @@
+[project]
+name = "litsearch"
+version = "0.1.0"
+description = "Multi-source academic literature search, ranking, and Obsidian knowledge management"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "feedparser>=6.0",
+]
+
+[project.optional-dependencies]
+# Local semantic ranking. Heavier (pulls torch). Enable with:
+#   uv sync --extra embeddings
+embeddings = [
+    "sentence-transformers>=2.6",
+    "numpy>=1.24",
+]
+
+[project.scripts]
+litsearch = "litsearch.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["litsearch"]
