@@ -1,7 +1,7 @@
 """Windows one-shot Codex composer test. From the project root, run:
 
     uv pip install --python .venv/Scripts/python.exe uiautomation==2.0.29
-    .venv/Scripts/python.exe voice-to-prompt/scripts/test_draft_hotkey.py
+    .venv/Scripts/python.exe skills/voice-to-prompt/scripts/test_draft_hotkey.py
 """
 
 import ctypes
