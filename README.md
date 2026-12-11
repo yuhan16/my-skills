@@ -6,6 +6,7 @@
 
 | Skill | 用途 |
 | --- | --- |
+| [academic-literature-search](skills/academic-literature-search/SKILL.md) | 从 arXiv、Semantic Scholar 等来源检索论文，去重并排序，可将分析保存为 Obsidian 笔记。 |
 | [voice-to-prompt](skills/voice-to-prompt/SKILL.md) | 把口述草稿整理成可直接发给 AI 的提示词。在 Windows Codex 中可通过悬浮按钮或 Ctrl+Alt+J 回填到草稿框。 |
 
 ## 在新检出中启用
@@ -17,9 +18,14 @@ uv venv --python 3.13 .venv
 uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
 ```
 
-Codex 通过 `.agents/skills/` 下的本地目录联接读取源码。新检出中可运行以下命令为 `voice-to-prompt` 创建入口：
+Codex 通过 `.agents/skills/` 下的本地目录联接读取源码。新检出中可运行以下命令为各个 skill 创建入口：
 
 ```powershell
 New-Item -ItemType Directory -Path .agents\skills -Force | Out-Null
-New-Item -ItemType Junction -Path .agents\skills\voice-to-prompt -Target (Resolve-Path .\skills\voice-to-prompt).Path
+Get-ChildItem -Directory .\skills | ForEach-Object {
+    $link = Join-Path .agents\skills $_.Name
+    if (-not (Test-Path -LiteralPath $link)) {
+        New-Item -ItemType Junction -Path $link -Target $_.FullName | Out-Null
+    }
+}
 ```

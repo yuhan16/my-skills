@@ -1,0 +1,29 @@
+{
+  "skill_name": "academic-literature-search",
+  "evals": [
+    {
+      "id": 0,
+      "name": "novelty-check-from-idea-paragraph",
+      "prompt": "I have a research idea: using a learned world model to generate synthetic rollouts for offline reinforcement learning, with a conservative penalty on model-uncertain states so the policy doesn't exploit model error. Has this been done? Find the most relevant prior work and tell me whether my idea is novel or already covered.",
+      "expected_output": "Extracts intent (offline RL, model-based, uncertainty/conservatism), confirms/refines keywords, searches multiple sources, returns a ranked shortlist (e.g. MOPO, MOReL, COMBO, MBPO, CQL), and gives a direct novelty assessment grounded in those papers — not just a list. Ideally writes notes to the vault.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 1,
+      "name": "topic-survey-with-notes",
+      "prompt": "I'm writing the related-work section of a paper on communication-efficient multi-agent reinforcement learning. Find me the ~10 most important papers, organize them, and save structured notes I can reference later. I care about both the foundational papers and recent 2023-2024 work.",
+      "expected_output": "Refines scope (foundational vs recent), runs focused searches, returns a ranked top-10 with venue/year/citations, synthesizes threads/competing approaches/gaps, and writes Obsidian notes + ideally a topic MOC. Should balance importance and freshness per the user's stated interest.",
+      "files": [],
+      "assertions": []
+    },
+    {
+      "id": 2,
+      "name": "author-intelligence-on-demand",
+      "prompt": "Who are the most influential researchers working on diffusion models for decision making / planning right now, and what are the key groups? Give me a sense of the landscape.",
+      "expected_output": "Recognizes this as an author-intelligence request, gathers top papers on the topic, ranks influential authors and infers groups via co-authorship, and presents a landscape (people, affiliations, representative papers). Should NOT trigger author intelligence for ordinary paper searches — only when people/groups are explicitly asked about.",
+      "files": [],
+      "assertions": []
+    }
+  ]
+}

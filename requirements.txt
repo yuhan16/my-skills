@@ -1,3 +1,4 @@
 comtypes==1.5.0
 pywin32==312
 uiautomation==2.0.29
+-e ./skills/academic-literature-search/scripts
