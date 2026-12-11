@@ -1,0 +1,11 @@
+version = 1
+name = "my-skills"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "润色草稿"
+icon = "run"
+command = '.\.venv\Scripts\python.exe -B -X utf8 .\voice-to-prompt\scripts\test_toolbar_action.py'
+platform = "win32"
