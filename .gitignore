@@ -1,4 +1,5 @@
 /.venv/
 /.uv-cache/
 __pycache__/
-/.agents/skills/voice-to-prompt
+/.agents/
+tmp/
