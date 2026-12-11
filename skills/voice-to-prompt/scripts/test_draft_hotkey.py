@@ -1,7 +1,6 @@
-"""Windows one-shot Codex composer test. From the project root, run:
+"""Windows one-shot Codex composer test. From the skill directory, run:
 
-    uv pip install --python .venv/Scripts/python.exe uiautomation==2.0.29
-    .venv/Scripts/python.exe skills/voice-to-prompt/scripts/test_draft_hotkey.py
+    uv run --no-project --python 3.13 --with-requirements requirements.txt python scripts/test_draft_hotkey.py
 """
 
 import ctypes

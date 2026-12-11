@@ -21,7 +21,7 @@ Every ranked paper carries a `scores` dict (`relevance`, `relevance_mode`,
   (`relevance_mode: "semantic"`). If the `embeddings` extra isn't installed, it
   falls back to lexical query-term overlap (`relevance_mode: "lexical"`) so
   ranking still works — just less semantically. Install with
-  the embeddings installation command in `SKILL.md` for the better behavior.
+  the `--extra embeddings` option described in `SKILL.md` for the better behavior.
 - **importance** — `log1p(citations) / log1p(10000)`, so ~1.0 around 10k
   citations and diminishing returns above. Papers with no citation data (e.g.
   DBLP-only) score 0 here; they can still rank via relevance/freshness.

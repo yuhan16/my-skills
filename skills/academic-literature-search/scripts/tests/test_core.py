@@ -1,7 +1,7 @@
 """Offline regression tests for the deterministic core (no network).
 
-From the library root, install pytest in the shared environment, then run:
-    .venv/Scripts/python.exe -m pytest skills/academic-literature-search/scripts/tests
+From the skill folder:
+    uv run --project ./scripts --with pytest python -m pytest scripts/tests
 """
 import tempfile
 from pathlib import Path

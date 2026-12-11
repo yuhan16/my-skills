@@ -1,4 +1,4 @@
-"""Run with the project .venv on Windows. Use --once for a single trial."""
+"""Listen for draft rewrites on the Windows desktop. Use --once for a single trial."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor

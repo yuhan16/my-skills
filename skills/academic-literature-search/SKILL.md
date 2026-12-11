@@ -32,26 +32,26 @@ search well, then read and synthesize — explaining how papers relate, what the
 trends are, and where the gaps are. A list of titles is not a literature review;
 the synthesis is the value you add.
 
-## Setup (once per machine)
+## Run this skill
 
-Run these commands from the library root. The shared environment includes the
-`litsearch` CLI after you install the root requirements:
-
-```powershell
-uv pip install --python .\.venv\Scripts\python.exe -r requirements.txt
-.\.venv\Scripts\litsearch.exe config
-```
-
-Lexical ranking is included. For optional local semantic ranking, install the
-embeddings extra in the same environment:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run
+these examples from the directory containing this `SKILL.md`. uv prepares the
+Python environment using [the backend's dependency list](scripts/pyproject.toml).
 
 ```powershell
-uv pip install --python .\.venv\Scripts\python.exe -e "./skills/academic-literature-search/scripts[embeddings]"
+uv run --project ./scripts litsearch --help
+uv run --project ./scripts litsearch config
 ```
 
-Paths and keys resolve from `litsearch.toml` at the repo root (vault location,
-contact email, optional API keys). The vault defaults to `vault/` inside the
-repo. Never write into the user's other Obsidian vaults.
+The base install supports search, lexical ranking, and notes. To use local
+semantic ranking, add `--extra embeddings` before `litsearch` in the commands
+below (for example, `uv run --project ./scripts --extra embeddings litsearch search "offline RL"`).
+
+`config` shows the vault and cache locations. In a Git checkout the default
+vault is `vault/` at the repository root. For a standalone copy outside Git it
+is `vault/` in the skill folder. To keep notes elsewhere, set `LITSEARCH_VAULT`
+to the chosen absolute path, or set `vault_path` in `litsearch.toml` in the skill
+folder. Check this location before searching or writing notes.
 
 ## The workflow
 
@@ -100,7 +100,7 @@ dedups across sources (the same paper from arXiv + Semantic Scholar + DBLP
 collapses into one richer record), caches everything, and ranks.
 
 ```powershell
-.\.venv\Scripts\litsearch.exe search "<your refined query>" `
+uv run --project ./scripts litsearch search "<your refined query>" `
     --sources arxiv,semantic_scholar,openreview,dblp,crossref `
     --limit 30 --top 12 --json
 ```
@@ -150,7 +150,7 @@ This is where you add the most value. For the selected papers:
    automatically; you supply the judgment):
 
    ```powershell
-   .\.venv\Scripts\litsearch.exe note "<paper_id>" --overwrite --json `
+   uv run --project ./scripts litsearch note "<paper_id>" --overwrite --json `
        --analysis '{"summary": "...", "methodology": "...",
                     "contributions": ["...", "..."], "strengths": ["..."],
                     "weaknesses": ["..."], "relevance": "why it matters here"}'
@@ -182,8 +182,8 @@ answered offline (`from_cache: true`), saving time and API budget. To search
 only what you already have:
 
 ```powershell
-.\.venv\Scripts\litsearch.exe local "<query>" --top 10 --json
-.\.venv\Scripts\litsearch.exe stats   # how many papers are in the repo
+uv run --project ./scripts litsearch local "<query>" --top 10 --json
+uv run --project ./scripts litsearch stats   # how many papers are in the repo
 ```
 
 When a user returns to a topic they've explored before, prefer `local` first and
@@ -196,9 +196,9 @@ Do **not** run this unless the user explicitly asks about people/groups/communit
 
 ```powershell
 # profile a specific researcher
-.\.venv\Scripts\litsearch.exe author --name "Sergey Levine" --json
+uv run --project ./scripts litsearch author --name "Sergey Levine" --json
 # rank influential authors for a topic (aggregates over the top papers)
-.\.venv\Scripts\litsearch.exe author --topic "offline reinforcement learning" `
+uv run --project ./scripts litsearch author --topic "offline reinforcement learning" `
     --papers 25 --influencers 10 --json
 ```
 

@@ -8,7 +8,7 @@ paper search.
 
 ### 1. Profile a researcher
 ```powershell
-.\.venv\Scripts\litsearch.exe author --name "Sergey Levine" --json
+uv run --project ./scripts litsearch author --name "Sergey Levine" --json
 ```
 Looks the person up via Semantic Scholar's author API and returns:
 affiliation(s), homepage, paper count, total citations, h-index, and up to 10
@@ -21,7 +21,7 @@ affiliation and representative papers before asserting identity.
 
 ### 2. Influential authors for a topic
 ```powershell
-.\.venv\Scripts\litsearch.exe author --topic "offline reinforcement learning" `
+uv run --project ./scripts litsearch author --topic "offline reinforcement learning" `
     --papers 25 --influencers 10 --json
 # add --topic-local to aggregate over the local cache instead of a fresh search
 ```

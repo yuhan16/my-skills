@@ -24,8 +24,11 @@ def _find_repo_root(start: Path) -> Path:
     for parent in [cur, *cur.parents]:
         if (parent / ".git").exists() or (parent / "litsearch.toml").exists():
             return parent
-    # fall back to two levels up from this package (…/skill/scripts/litsearch)
-    return Path(__file__).resolve().parents[3]
+    # An independently installed skill may have no enclosing Git repository.
+    for parent in cur.parents:
+        if (parent / "SKILL.md").is_file():
+            return parent
+    return Path.cwd()
 
 
 def _load_toml() -> dict[str, Any]:

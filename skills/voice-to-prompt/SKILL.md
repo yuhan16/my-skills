@@ -26,13 +26,27 @@ description: 将口述或语音转写整理成可直接发给 AI 的提示词。
 
 ## Windows 项目快捷键
 
-用户要求“开启语音整理”时，在交互式 Windows 桌面运行本 skill 的 `scripts/voice_hotkey.py --enable --project <项目绝对路径>`。脚本路径按本 SKILL.md 的位置解析，项目路径取当前聊天所属项目根目录。使用项目的 `.venv\Scripts\python.exe`。若项目还没有 Python 环境，可用 `uv run --no-project --with uiautomation==2.0.29 python` 作为解释器入口。已有环境若缺少该依赖，使用 uv 安装到该环境。等待启动命令返回“已启用”或“无需重复启动”，再向用户确认。
+在 Windows 交互桌面使用 Codex，确保已安装 uv，并且命令行可以运行已登录 ChatGPT 账号的 `codex.exe`。以下两个启动命令均在本 `SKILL.md` 所在的文件夹执行。uv 根据同目录的 `requirements.txt` 准备 Python 环境。纯文本整理可直接按上面的说明使用。
+
+用户要求“开启语音整理”时，把 `<项目绝对路径>` 替换为当前 Codex 聊天所属项目的根目录，然后运行：
+
+```powershell
+uv run --no-project --python 3.13 --with-requirements requirements.txt python scripts/voice_hotkey.py --enable --project "<项目绝对路径>"
+```
+
+等待启动命令返回“已启用”或“无需重复启动”，再向用户确认。
 
 在 Codex 展开当前项目及聊天侧栏。程序用选中的聊天和项目分组识别当前项目；识别不到时暂停快捷键。启用后，在草稿框听写并按 Ctrl+Alt+J，模型使用 GPT-6.2 Sol 和 low。确认切换到另一项目或所属窗口关闭后，程序自行退出。临时离开 Codex 时会释放快捷键。
 
 ## Windows 悬浮润色按钮
 
-用户说“开启悬浮润色”时，在交互式 Windows 桌面运行本 skill 的 `scripts/floating_button.py`。使用本项目的 `.venv\Scripts\python.exe`，缺少依赖时用 uv 安装 `uiautomation==2.0.29` 和 `pywin32==312`。单独复制 skill 到没有虚拟环境的项目时，可用 `uv run --no-project --with uiautomation==2.0.29 --with pywin32==312 python` 运行同一脚本。脚本路径按本 SKILL.md 的位置解析。让进程在后台持续运行，看到“已启动”或“已在运行”后告知用户。
+用户说“开启悬浮润色”时，在同样的 Windows 桌面环境中从本 skill 目录启动：
+
+```powershell
+uv run --no-project --python 3.13 --with-requirements requirements.txt python scripts/floating_button.py
+```
+
+让进程在后台持续运行，看到“已启动”或“已在运行”后告知用户。
 
 在前台 Codex 窗口，每个可见聊天输入框的右上方都有绿色按钮。听写后点击“润色”。处理中显示静态“停止”，再次点击会取消本次整理并保留原稿。成功后主按钮恢复“润色”，在原输入框审阅后手动发送。
 
